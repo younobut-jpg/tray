@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>تسجيل الدخول - موقع تجريبي</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --accent:#7c3aed;
+    --muted:#98a2b3;
+    --success:#10b981;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background:linear-gradient(135deg,#071029 0%, #071730 60%);
+    display:flex;
+    min-height:100vh;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:#e6eef8;
+  }
+  .card{
+    width:360px;
+    background:linear-gradient(180deg,var(--card), rgba(10,14,22,0.9));
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 8px 30px rgba(2,6,23,0.7);
+  }
+  h1{font-size:20px;margin:0 0 10px}
+  p.lead{margin:0 0 18px;color:var(--muted);font-size:13px}
+  label{display:block;font-size:13px;margin-bottom:6px;color:#dbeafe}
+  input[type="text"],input[type="password"]{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.06);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color: #eef2ff;
+    margin-bottom:12px;
+    outline:none;
+    transition:box-shadow .15s, border-color .15s;
+  }
+  input:focus{box-shadow:0 6px 20px rgba(124,58,237,0.12);border-color:rgba(124,58,237,0.9)}
+  .btn{
+    display:inline-block;
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:0;
+    background:linear-gradient(90deg,var(--accent), #5b21b6);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:6px;
+  }
+  .muted{color:var(--muted);font-size:13px;margin-top:8px;text-align:center}
+  .error{background:#3b0f0f;color:#ffd7d7;padding:8px;border-radius:8px;margin-bottom:12px;font-size:13px}
+  .success{background:rgba(16,185,129,0.12);color:var(--success);padding:8px;border-radius:8px;margin-bottom:12px;font-size:13px}
+  .small{font-size:12px;color:var(--muted)}
+  .dash{
+    text-align:center;
+    padding:18px;
+  }
+  .cred-list{font-size:13px;line-height:1.4;color:#dbeafe;background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;margin-top:12px}
+  .logout{margin-top:14px;background:#111827;border:1px solid rgba(255,255,255,0.04)}
+  footer{margin-top:10px;font-size:12px;color:var(--muted);text-align:center}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+  .brand{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+  .logo{
+    width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#5b21b6);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:white;
+  }
+</style>
+</head>
+<body>
+  <div class="card" id="app">
+    <!-- Login view -->
+    <div id="loginView">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>تسجيل دخول</h1>
+          <p class="lead">سجّل دخولك بثلاثة حسابات تجريبية مُدمجة (بدون خادم).</p>
+        </div>
+      </div>
+
+      <div id="msg"></div>
+
+      <label for="user">اسم المستخدم</label>
+      <input id="user" type="text" autocomplete="username" placeholder="مثال: user1">
+
+      <label for="pass">كلمة المرور</label>
+      <input id="pass" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+
+      <button id="btnLogin" class="btn">دخول</button>
+
+      <div class="hint">الحسابات التجريبية موجودة تحت (انزل لأسفل للاطلاع):</div>
+
+      <div class="cred-list">
+        <strong>الحسابات التجريبية (استخدم أحدها):</strong>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          <li><code>user1@example.com</code> / <code>Pass#123</code> — مستخدم عادي</li>
+          <li><code>admin@example.com</code> / <code>Admin#321</code> — مدير</li>
+          <li><code>guest@example.com</code> / <code>Guest#000</code> — زائر</li>
+        </ul>
+      </div>
+
+      <footer>
+        لاحظة: هذا حل تجريبي للتعليم فقط — تخزين كلمات المرور في الجافاسكربت غير آمن للإستخدام الحقيقي.
+      </footer>
+    </div>
+
+    <!-- Dashboard view (بعد الدخول) -->
+    <div id="dashView" style="display:none">
+      <div class="dash">
+        <h2 id="welcome">مرحبا</h2>
+        <p id="role" class="small"></p>
+
+        <div class="success" id="loggedAs" style="display:none"></div>
+
+        <button id="btnLogout" class="btn logout">تسجيل خروج</button>
+
+        <div style="margin-top:12px" class="small">هذه صفحة تجريبية تعرض أن الجلسة تعمل باستخدام localStorage.</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // حسابات تجريبية مخزنة في الكود (غير آمنة للاستخدام الواقعي)
+  const ACCOUNTS = [
+    { id:1, email: "user1@example.com", password: "Pass#123", name: "User One", role: "مستخدم" },
+    { id:2, email: "admin@example.com", password: "Admin#321", name: "Admin", role: "مدير" },
+    { id:3, email: "guest@example.com", password: "Guest#000", name: "Guest", role: "زائر" }
+  ];
+
+  // عناصر DOM
+  const userInput = document.getElementById('user');
+  const passInput = document.getElementById('pass');
+  const btnLogin = document.getElementById('btnLogin');
+  const msgDiv = document.getElementById('msg');
+  const loginView = document.getElementById('loginView');
+  const dashView = document.getElementById('dashView');
+  const welcomeEl = document.getElementById('welcome');
+  const roleEl = document.getElementById('role');
+  const loggedAs = document.getElementById('loggedAs');
+  const btnLogout = document.getElementById('btnLogout');
+
+  // مساعدة: عرض رسالة
+  function showMsg(text, type="error"){
+    msgDiv.innerHTML = '<div class="'+(type==='error'?'error':'success')+'">'+text+'</div>';
+  }
+
+  // تحقق من وجود جلسة مخزنة
+  function loadSession(){
+    try{
+      const raw = localStorage.getItem('session_demo');
+      if(!raw) return null;
+      const s = JSON.parse(raw);
+      // تحقق بسيط
+      if(s && s.email){
+        // ابحث عن الحساب الموجود
+        const acc = ACCOUNTS.find(a => a.email === s.email);
+        if(acc) return acc;
+      }
+      return null;
+    }catch(e){
+      return null;
+    }
+  }
+
+  function saveSession(account){
+    localStorage.setItem('session_demo', JSON.stringify({ email: account.email, ts: Date.now() }));
+  }
+  function clearSession(){
+    localStorage.removeItem('session_demo');
+  }
+
+  function showDashboard(account){
+    loginView.style.display = 'none';
+    dashView.style.display = 'block';
+    welcomeEl.textContent = `أهلاً، ${account.name} 👋`;
+    roleEl.textContent = `الصلاحية: ${account.role}`;
+    loggedAs.style.display = 'block';
+    loggedAs.textContent = `مسجل كـ: ${account.email}`;
+  }
+
+  function showLogin(){
+    loginView.style.display = '';
+    dashView.style.display = 'none';
+    msgDiv.innerHTML = '';
+  }
+
+  // عند تحميل الصفحة: إذا جلسة موجودة، افتح الداشبورد
+  document.addEventListener('DOMContentLoaded', () => {
+    const sessionAcc = loadSession();
+    if(sessionAcc){
+      showDashboard(sessionAcc);
+    }else{
+      showLogin();
+    }
+  });
+
+  btnLogin.addEventListener('click', () => {
+    const user = (userInput.value || '').trim();
+    const pass = (passInput.value || '').trim();
+
+    if(!user || !pass){
+      showMsg('رجاءً أدخل اسم المستخدم وكلمة المرور.');
+      return;
+    }
+
+    const matched = ACCOUNTS.find(a => a.email.toLowerCase() === user.toLowerCase() && a.password === pass);
+    if(!matched){
+      showMsg('بيانات غير صحيحة — تأكد من البريد وكلمة المرور.');
+      return;
+    }
+
+    // تسجيل الدخول ناجح
+    saveSession(matched);
+    showDashboard(matched);
+  });
+
+  btnLogout.addEventListener('click', () => {
+    clearSession();
+    userInput.value = '';
+    passInput.value = '';
+    showLogin();
+  });
+
+  // تمكين ضغط Enter
+  [userInput, passInput].forEach(el => {
+    el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') btnLogin.click();
+    });
+  });
+</script>
+</body>
+</html>
